@@ -15,7 +15,7 @@ dependencies = []
 pdf = ["pypdf>=4"]
 render = ["playwright>=1.40"]
 export = ["fpdf2>=2.8", "python-docx>=1.1"]
-test = ["pytest>=8"]
+test = ["pytest>=8", "pypdf>=4", "fpdf2>=2.8", "python-docx>=1.1"]  # test_export reads back what it writes
 
 [project.scripts]
 ant-pr-review = "ant_pr_review.cli:main"

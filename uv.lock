@@ -23,16 +23,22 @@ render = [
     { name = "playwright" },
 ]
 test = [
+    { name = "fpdf2" },
+    { name = "pypdf" },
     { name = "pytest" },
+    { name = "python-docx" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "fpdf2", marker = "extra == 'export'", specifier = ">=2.8" },
+    { name = "fpdf2", marker = "extra == 'test'", specifier = ">=2.8" },
     { name = "playwright", marker = "extra == 'render'", specifier = ">=1.40" },
     { name = "pypdf", marker = "extra == 'pdf'", specifier = ">=4" },
+    { name = "pypdf", marker = "extra == 'test'", specifier = ">=4" },
     { name = "pytest", marker = "extra == 'test'", specifier = ">=8" },
     { name = "python-docx", marker = "extra == 'export'", specifier = ">=1.1" },
+    { name = "python-docx", marker = "extra == 'test'", specifier = ">=1.1" },
 ]
 provides-extras = ["pdf", "render", "export", "test"]
 

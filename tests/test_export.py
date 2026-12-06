@@ -42,7 +42,7 @@ def flat(s):
 
 def pdf_text(path):
     """poppler's pdftotext when present (what viewers copy); pypdf 5 garbles some CJK pages."""
-    from pypdf import PdfReader
+    PdfReader = pytest.importorskip("pypdf").PdfReader
     r = PdfReader(str(path))
     if shutil.which("pdftotext"):
         out = subprocess.run(["pdftotext", str(path), "-"], capture_output=True, text=True,
@@ -128,6 +128,7 @@ def test_missing_packages_keep_the_markdown(tmp_path, monkeypatch):
 
 # @S-export-003 no font: no PDF, still a DOCX; @N-export-002 an error never raises
 def test_no_font_still_writes_docx(tmp_path, monkeypatch):
+    pytest.importorskip("docx")  # the 'export' extra: without it the reason is "packages"
     md = tmp_path / "s.md"
     md.write_text(MD, encoding="utf-8")
     monkeypatch.delenv("ANT_PR_REVIEW_FONT", raising=False)
