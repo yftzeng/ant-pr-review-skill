@@ -71,6 +71,11 @@ Feature: menus
     When  the user pastes "第一行", "第二行", "第三行" and types "/done"
     Then  the program turns the mode off before it reads, the answers are the three lines, one each, and "/done" ends the list
     And   a marker that still arrives ("\x1b[200~", "\x1b[201~") is dropped from the line it came with
+  @S-menus-012
+  Scenario: the colored prompt mark shows no raw color codes, whichever line editor Python was built with
+    Given a real terminal (POSIX) and a Python whose input() goes through GNU readline or libedit
+    When  a "›" prompt in color is read
+    Then  the terminal shows "›" with no literal "[36m" or "[0m" around it, and the color codes reach input() marked as non-printing
 ```
 
 ## Must NOT
@@ -83,3 +88,4 @@ Feature: menus
 - 2026-10-30 · S-menus-001 unchanged: the purpose menu now lists crisis, audit, drafting with audit the default, so Enter still keeps audit; the radio scenario stays generic (user: 就用 crisis，然後放在第一個) · decision: D-0007
 - 2026-11-06 · +S-menus-009 input is cleaned of lone surrogates when read (user: 評估 ant peer review 又出錯了 … UnicodeEncodeError: surrogates not allowed) · decision: none -- a bug fix at the input boundary
 - 2026-12-07 · +S-menus-010..011 ported from ant-peer-review S-menus-012..013 (user: 評估此問題是否也出現在 ~/ant-pr-review-skill; reproduced here: "› › › /done" after a 3-line paste) · decision: none -- the same input boundary fix
+- 2026-12-07 · +S-menus-012 ported from ant-peer-review S-menus-014: libedit in uv's Linux Python 3.13.15 showed "[36m› [0m" once readline was imported (S-menus-010) · decision: none -- color codes in the prompt are marked non-printing when a line editor reads it
