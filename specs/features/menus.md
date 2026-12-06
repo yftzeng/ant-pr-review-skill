@@ -60,6 +60,17 @@ Feature: menus
     Given the terminal hands input() a line whose bytes it could not decode (lone surrogates, as Python's surrogateescape gives them)
     When  the line is read
     Then  bytes that form a valid character are put back together ("\udce4\udcb8\udcad" becomes "中") and bytes that do not become "\ufffd"; the run's intake is written
+  @S-menus-010
+  Scenario: lines pasted at a prompt each keep their own prompt mark, and stay one entry per line
+    Given a real terminal (POSIX) at a "›" prompt read line by line until "/done"
+    When  the user pastes "第一行", "第二行", "第三行" in one go, plain or wrapped in bracketed-paste markers, then types "/done"
+    Then  each line is echoed right after its own "› ", no "› › ›" piles up at the end, and the answers are the three lines, one each
+  @S-menus-011
+  Scenario: a terminal left in bracketed-paste mode sends no markers into the answers
+    Given a real terminal (POSIX) that an earlier program left in bracketed-paste mode, at a "›" prompt read line by line until "/done"
+    When  the user pastes "第一行", "第二行", "第三行" and types "/done"
+    Then  the program turns the mode off before it reads, the answers are the three lines, one each, and "/done" ends the list
+    And   a marker that still arrives ("\x1b[200~", "\x1b[201~") is dropped from the line it came with
 ```
 
 ## Must NOT
@@ -71,3 +82,4 @@ Feature: menus
 - 2026-10-22 · ~S-menus-008 the purpose question now comes first (drafting mode); the pty test takes audit and moves down the direction question · decision: D-0005
 - 2026-10-30 · S-menus-001 unchanged: the purpose menu now lists crisis, audit, drafting with audit the default, so Enter still keeps audit; the radio scenario stays generic (user: 就用 crisis，然後放在第一個) · decision: D-0007
 - 2026-11-06 · +S-menus-009 input is cleaned of lone surrogates when read (user: 評估 ant peer review 又出錯了 … UnicodeEncodeError: surrogates not allowed) · decision: none -- a bug fix at the input boundary
+- 2026-12-07 · +S-menus-010..011 ported from ant-peer-review S-menus-012..013 (user: 評估此問題是否也出現在 ~/ant-pr-review-skill; reproduced here: "› › › /done" after a 3-line paste) · decision: none -- the same input boundary fix
