@@ -22,7 +22,7 @@
   "run.phase_skip": "✓ 階段 {phase} 已完成且輸入未變，略過",
   "run.done": "工作完成：{path}",
   "run.created": "工作區：{path}",
-  "intake.targets_help": "請逐行輸入目標：網址（https://example.com/post）、資料夾或檔案路徑（./drafts），或直接貼上文字。單獨一行輸入 /done，或連按兩次 Enter 結束。",
+  "intake.targets_help": "請一則一則輸入要評估的內容：網址（https://example.com/post）、資料夾或檔案路徑（./drafts），或直接貼上文章——可以多行，方向鍵可編輯全文。單獨一行輸入 /next 換下一則，/done 結束。",
   "intake.ack.url": "✓ 網址 #{n}",
   "intake.ack.path": "✓ 路徑 #{n}",
   "intake.ack.text": "✓ 文字 #{n}",
@@ -569,7 +569,7 @@
   "brief.tier4.regulator": "主管機關調查",
   "brief.tier4.criminal": "刑事案件",
   "brief.tier4.minors": "未成年人",
-  "brief.materials": "附上用來核對事實的素材（內部說明、先前聲明）：網址、路徑或貼上文字；完成後輸入 /done，沒有就直接 /done。",
+  "brief.materials": "附上用來核對事實的素材（內部說明、先前聲明）：網址、路徑或貼上文字，一則一則輸入；/next 換下一則，完成後輸入 /done，沒有就直接 /done。",
   "draft.expose_needs_fact": "指控需要已確認的事實：請在問答中補上",
   "draft.all_disqualified": "所有版本都被淘汰；請見 08-drafts/summary.json",
   "draft.writing": "撰寫兩個版本",
@@ -774,7 +774,7 @@
   "plans.t.pause_promo_stop": "停止發言點之後、經核准才恢復",
   "brief.worst_case": "最壞情況下，尚未發現的同類產品、批次或帳戶可能有多少（Enter 略過）：",
   "intake.purpose.crisis": "危機：事件剛發生——只憑事件內容產生可列印的應變工作單，不再詢問任何問題",
-  "crisis.targets": "貼上事件的相關內容：文字、檔案路徑或網址，一行一則（/done 或連按兩次 Enter 結束）：",
+  "crisis.targets": "貼上事件的相關內容：文字、檔案路徑或網址，一則一則輸入（單獨一行 /next 換下一則，/done 結束）：",
   "crisis.done": "危機應變工作單：{path}",
   "crisis.facts_call": "事實表",
   "crisis.title": "危機應變工作單",
@@ -929,5 +929,6 @@
   "threats.letters.no_details": "不公開回應其內容細節",
   "threats.letters.preserve": "保全原件，記下收到的時間與方式",
   "threats.letters.counsel": "交給法務",
-  "plans.t.needs_approval": "需核准，並附揭露"
+  "plans.t.needs_approval": "需核准，並附揭露",
+  "ui.editor_keys": "↑↓←→ 編輯 · Enter 換行 · /next 下一則 · /done 結束"
 }

@@ -5,8 +5,8 @@ import re
 from pathlib import Path
 
 from .i18n import T
-from .ui import (IO, END_TOKENS, ask_text, checkbox, collect_lines, confirm, dim, prompt, question,
-                 radio, section)
+from .ui import (IO, ask_text, checkbox, collect_articles, collect_lines, confirm, dim, prompt,
+                 question, radio, section)
 
 from .catalog import (DEFAULT_IDENTITY, DEFAULT_JURISDICTIONS, DEFAULT_POSTURE,
                       DEFAULT_STANDPOINTS, DIRECTIONS, JURISDICTIONS, LEGACY_POSTURES, MEANS,
@@ -195,36 +195,32 @@ def means_of(intake: dict) -> list[str]:
     return list(intake.get("means") or MEANS)
 
 
+def entry_targets(text: str) -> list[dict]:
+    """S-context-card-021: an entry of URLs and paths only is one target per line; any other
+    entry, a pasted article, is one text target, empty lines and URL lines kept inside it."""
+    lines = [x.strip() for x in text.split("\n") if x.strip()]
+    found = [classify_target(x) for x in lines]
+    if found and all(x["kind"] != "text" for x in found):
+        return found
+    return [{"kind": "text", "value": text}] if lines else []
+
+
 def collect_targets(io: IO, t: T, *, required: bool = True,
                     help_key: str = "intake.targets_help") -> list[dict]:
+    """An article at a time: "/next" for the next, "/done" to end (S-menus-015..017)."""
     while True:
         io.say(question(t(help_key)))
         targets: list[dict] = []
-        empty_run = 0
-        while True:
-            try:
-                line = io.ask(prompt("").rstrip() + " ")
-            except EOFError:
-                break
-            s = line.strip()
-            if s in END_TOKENS:
-                break
-            if not s:
-                empty_run += 1
-                if empty_run >= 2:
-                    break
-                continue
-            empty_run = 0
-            tgt = classify_target(s)
-            if tgt["kind"] == "text" and targets and targets[-1]["kind"] == "text":
-                targets[-1]["value"] += "\n" + s          # same pasted block
-                continue
-            targets.append(tgt)
-            io.say(dim(t(f"intake.ack.{tgt['kind']}", n=len(targets))))
+
+        def take(text: str) -> None:
+            for tgt in entry_targets(text):
+                targets.append(tgt)
+                io.say(dim(t(f"intake.ack.{tgt['kind']}", n=len(targets))))
+
+        collect_articles(io, t, take)
         if targets or not required:
             return targets
         io.say(t("intake.need_target"))
-
 
 
 def split_list(text: str) -> list[str]:

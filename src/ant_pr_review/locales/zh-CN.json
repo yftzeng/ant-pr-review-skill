@@ -22,7 +22,7 @@
   "run.phase_skip": "✓ 阶段 {phase} 已完成且输入未变，跳过",
   "run.done": "任务完成：{path}",
   "run.created": "工作区：{path}",
-  "intake.targets_help": "请逐行输入目标：网址（https://example.com/post）、文件夹或文件路径（./drafts），或直接粘贴文字。单独一行输入 /done，或连按两次 Enter 结束。",
+  "intake.targets_help": "请逐条输入要评估的内容：网址（https://example.com/post）、文件夹或文件路径（./drafts），或直接粘贴文章——可以多行，方向键可编辑全文。单独一行输入 /next 换下一条，/done 结束。",
   "intake.ack.url": "✓ 网址 #{n}",
   "intake.ack.path": "✓ 路径 #{n}",
   "intake.ack.text": "✓ 文字 #{n}",
@@ -569,7 +569,7 @@
   "brief.tier4.regulator": "主管部门调查",
   "brief.tier4.criminal": "刑事案件",
   "brief.tier4.minors": "未成年人",
-  "brief.materials": "附上用来核对事实的材料（内部说明、先前声明）：网址、路径或粘贴文字；完成后输入 /done，没有就直接 /done。",
+  "brief.materials": "附上用来核对事实的材料（内部说明、先前声明）：网址、路径或粘贴文字，逐条输入；/next 换下一条，完成后输入 /done，没有就直接 /done。",
   "draft.expose_needs_fact": "指控需要已确认的事实：请在问答中补上",
   "draft.all_disqualified": "所有版本都被淘汰；请见 08-drafts/summary.json",
   "draft.writing": "撰写两个版本",
@@ -774,7 +774,7 @@
   "plans.t.pause_promo_stop": "停止发言点之后、经核准才恢复",
   "brief.worst_case": "最坏情况下，尚未发现的同类产品、批次或账户可能有多少（Enter 跳过）：",
   "intake.purpose.crisis": "危机：事件刚发生——只凭事件内容生成可打印的应变工作单，不再询问任何问题",
-  "crisis.targets": "粘贴事件的相关内容：文字、文件路径或网址，一行一则（/done 或连按两次 Enter 结束）：",
+  "crisis.targets": "粘贴事件的相关内容：文字、文件路径或网址，逐条输入（单独一行 /next 换下一条，/done 结束）：",
   "crisis.done": "危机应变工作单：{path}",
   "crisis.facts_call": "事实表",
   "crisis.title": "危机应变工作单",
@@ -929,5 +929,6 @@
   "threats.letters.no_details": "不公开回应其内容细节",
   "threats.letters.preserve": "保全原件，记下收到的时间与方式",
   "threats.letters.counsel": "交给法务",
-  "plans.t.needs_approval": "需核准，并附披露"
+  "plans.t.needs_approval": "需核准，并附披露",
+  "ui.editor_keys": "↑↓←→ 编辑 · Enter 换行 · /next 下一条 · /done 结束"
 }

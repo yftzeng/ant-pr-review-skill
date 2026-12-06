@@ -22,7 +22,7 @@
   "run.phase_skip": "✓ Phase {phase} already done, inputs unchanged — skipped",
   "run.done": "Run complete: {path}",
   "run.created": "Workspace: {path}",
-  "intake.targets_help": "Enter targets, one per line: a URL (https://example.com/post), a folder or file path (./drafts), or paste text. Finish with /done on its own line, or press Enter twice.",
+  "intake.targets_help": "Enter targets, one item at a time: a URL (https://example.com/post), a folder or file path (./drafts), or paste an article — many lines are fine, and the arrow keys edit all of it. Type /next on its own line for the next item, /done to finish.",
   "intake.ack.url": "✓ URL #{n}",
   "intake.ack.path": "✓ path #{n}",
   "intake.ack.text": "✓ text #{n}",
@@ -569,7 +569,7 @@
   "brief.tier4.regulator": "A regulator's inquiry",
   "brief.tier4.criminal": "A criminal matter",
   "brief.tier4.minors": "Minors",
-  "brief.materials": "Attach material to check facts (internal notes, earlier statements): URLs, paths or pasted text; /done when finished, or /done now for none.",
+  "brief.materials": "Attach material to check facts (internal notes, earlier statements): URLs, paths or pasted text, one item at a time; /next for the next, /done when finished, or /done now for none.",
   "draft.expose_needs_fact": "an accusation needs a confirmed fact: add one to the brief",
   "draft.all_disqualified": "every version is disqualified; see 08-drafts/summary.json",
   "draft.writing": "writing two versions",
@@ -774,7 +774,7 @@
   "plans.t.pause_promo_stop": "resume only after the stop point, with approval",
   "brief.worst_case": "Worst case for similar units, batches or accounts not yet found (Enter to skip):",
   "intake.purpose.crisis": "Crisis: something just happened — a printable response sheet from the event alone, no further questions",
-  "crisis.targets": "Paste what you have about the event: text, file paths or links, one per line (/done or two empty lines to finish):",
+  "crisis.targets": "Paste what the event is about — text, file paths or URLs — one item at a time (/next on its own line for the next, /done to finish):",
   "crisis.done": "Crisis sheet: {path}",
   "crisis.facts_call": "fact sheet",
   "crisis.title": "Crisis response sheet",
@@ -929,5 +929,6 @@
   "threats.letters.no_details": "Do not answer its details in public",
   "threats.letters.preserve": "Preserve it with when and how it arrived",
   "threats.letters.counsel": "Give it to counsel",
-  "plans.t.needs_approval": "needs approval, with its disclosure"
+  "plans.t.needs_approval": "needs approval, with its disclosure",
+  "ui.editor_keys": "↑↓←→ edit · Enter new line · /next next item · /done finish"
 }

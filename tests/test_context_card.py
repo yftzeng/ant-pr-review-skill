@@ -15,7 +15,7 @@ FILL = ["Acme", "Beta Corp、Gamma", "", "1", "", "", "2027-01-05", "phones", ""
 def test_targets_classified_and_echoed(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     (tmp_path / "notes").mkdir()
-    io = ScriptedIO(["https://example.com/a", "notes", "Some pasted text", "/done"])
+    io = ScriptedIO(["https://example.com/a", "/next", "notes", "/next", "Some pasted text", "/done"])
     got = collect_targets(io, t)
     assert [x["kind"] for x in got] == ["url", "path", "text"]
     assert got[1]["value"] == str(tmp_path / "notes")
@@ -23,15 +23,26 @@ def test_targets_classified_and_echoed(tmp_path, monkeypatch):
 
 
 # @S-context-card-002
-def test_two_empty_lines_or_eof_end():
-    assert len(collect_targets(ScriptedIO(["https://example.com/a", "", ""]), t)) == 1
+def test_eof_or_done_end_and_empty_lines_do_not():
+    io = ScriptedIO(["https://example.com/a", "", "", "/done", "never read"])
+    assert len(collect_targets(io, t)) == 1 and io.answers == ["never read"]
     assert len(collect_targets(ScriptedIO(["https://example.com/a"]), t)) == 1
 
 
 # @S-context-card-003
 def test_consecutive_text_lines_merge():
-    got = collect_targets(ScriptedIO(["Line one", "Line two", "Line three", "/done"]), t)
-    assert got == [{"kind": "text", "value": "Line one\nLine two\nLine three"}]
+    got = collect_targets(ScriptedIO(["", "Line one", "Line two", "", "Line three", "", "/done"]), t)
+    assert got == [{"kind": "text", "value": "Line one\nLine two\n\nLine three"}]
+
+
+# @S-context-card-021
+def test_an_entry_of_urls_and_paths_splits_by_line(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "notes").mkdir()
+    pasted = ["Our statement", "https://example.com/source", "ends here"]
+    got = collect_targets(ScriptedIO(["https://example.com/a", "notes", "/next", *pasted, "/done"]), t)
+    assert [x["kind"] for x in got] == ["url", "path", "text"]
+    assert got[2]["value"] == "\n".join(pasted)
 
 
 # @S-context-card-004

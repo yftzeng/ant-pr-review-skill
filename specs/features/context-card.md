@@ -9,23 +9,28 @@ card is shown for confirmation and can be edited field by field.
 Feature: context card
   @S-context-card-001
   Scenario: targets are classified and echoed until /done
-    When  the user enters a URL, an existing path and a line of text, then "/done"
+    When  the user enters a URL, "/next", an existing path, "/next", a line of text, then "/done"
     Then  three targets of kind url, path and text are returned, each echoed with its number
 
   @S-context-card-002
-  Scenario: two empty lines or Ctrl-D also end the list
-    When  the user enters one URL and then two empty lines, or Ctrl-D
-    Then  the list ends with one target
+  Scenario: Ctrl-D also ends the list; empty lines do not
+    When  the user enters one URL and then Ctrl-D, or one URL, two empty lines and "/done"
+    Then  the list ends with one target, and only at Ctrl-D or "/done"
 
   @S-context-card-003
-  Scenario: consecutive text lines become one text target
-    When  the user pastes three lines of text
-    Then  they form one text target
+  Scenario: the lines of one entry become one text target, empty lines kept
+    When  the user pastes three lines of text with an empty line between the second and the third, then "/done"
+    Then  they form one text target with the empty line inside it, and no target begins or ends with an empty line
 
   @S-context-card-004
   Scenario: an empty target list asks again
     When  the user ends the list without a target, then gives one
     Then  the need-a-target message is shown and one target is returned
+
+  @S-context-card-021
+  Scenario: an entry of URLs and paths only gives one target per line
+    When  the user enters "https://example.com/a" and an existing path in one entry, then "/next", a pasted text that contains a URL line, then "/done"
+    Then  three targets are returned: url, path, and one text target holding the whole pasted text, URL line included
 
   @S-context-card-005
   Scenario: jurisdictions are a checkbox, Taiwan by default, at least one
@@ -126,3 +131,4 @@ Feature: context card
 - 2026-10-22 · ~S-context-card-018 --characterised refused for drafting (tier-3 review) · decision: D-0006
 - 2026-10-30 · +S-context-card-019 the three times of an event on the card (user: 開工, the shared crisis core) · decision: D-0007
 - 2026-11-10 · +S-context-card-020 · decision: none -- from the user's own notes on apology statements: timing is part of the message; the release is placed against the organisation's own dates (earnings, hearings)
+- 2026-12-07 · ~S-context-card-001..003 +S-context-card-021 targets are entered an article at a time: /next closes one, /done ends; two empty lines no longer end (an article has empty lines), an entry of URLs and paths only still splits by line (user: /next 換下篇文章 ; /done 結束) · decision: none -- follows S-menus-015..017

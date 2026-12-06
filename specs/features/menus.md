@@ -76,9 +76,31 @@ Feature: menus
     Given a real terminal (POSIX) and a Python whose input() goes through GNU readline or libedit
     When  a "›" prompt in color is read
     Then  the terminal shows "›" with no literal "[36m" or "[0m" around it, and the color codes reach input() marked as non-printing
+  @S-menus-015
+  Scenario: an article being entered has one prompt mark, however many lines it has
+    Given a real terminal at the "provide content" question
+    When  the user pastes or types an article of three lines, an empty line between two of them
+    Then  "›" is shown once, before the article's first line; the other lines are indented with no "›", and the empty line stays in the article
+  @S-menus-016
+  Scenario: the arrow keys edit anywhere in the article until /next
+    Given a real terminal at the "provide content" question with "第一行", "第二行" entered
+    When  the user presses Up, Left, types "X", presses Down, End, types "Y"
+    Then  the article is "第一X行" and "第二行Y"; Up on the first line and Down on the last stay in the article, and Backspace at a line's start joins it to the line above
+  @S-menus-017
+  Scenario: /next opens the next article with its own "›", /done ends, a pasted "/done" does not
+    Given a real terminal at the "provide content" question
+    When  the user enters an article, "/next" on its own line, a second article, then "/done" on its own line
+    Then  two entries are returned, each shown once under its own "›" with its acknowledgement; "/next" and "/done" are in neither
+    And   inside a bracketed paste, a "/done" or "/next" line is text of the article; Ctrl-D ends like "/done"; Esc changes nothing
+  @S-menus-018
+  Scenario: a real pseudo-terminal pastes a multi-line article, edits it with the arrow keys, then /next and /done
+    Given the content editor running in a pty that brackets a paste
+    When  "第一行\n\n第二行" is pasted, Up and a typed "X" edit it, "/next" is typed, then "https://example.com/a" and "/done"
+    Then  the answers are "第一行X\n\n第二行" and "https://example.com/a"; the screen shows exactly two "›" marks
 ```
 
 ## Must NOT
+- @N-menus-002 a line of an article being entered starts with "›" unless it is the article's first
 - @N-menus-001 piped or non-terminal input switches the terminal into raw/cbreak mode or expects arrow keys
 
 ## Revisions
@@ -89,3 +111,4 @@ Feature: menus
 - 2026-11-06 · +S-menus-009 input is cleaned of lone surrogates when read (user: 評估 ant peer review 又出錯了 … UnicodeEncodeError: surrogates not allowed) · decision: none -- a bug fix at the input boundary
 - 2026-12-07 · +S-menus-010..011 ported from ant-peer-review S-menus-012..013 (user: 評估此問題是否也出現在 ~/ant-pr-review-skill; reproduced here: "› › › /done" after a 3-line paste) · decision: none -- the same input boundary fix
 - 2026-12-07 · +S-menus-012 ported from ant-peer-review S-menus-014: libedit in uv's Linux Python 3.13.15 showed "[36m› [0m" once readline was imported (S-menus-010) · decision: none -- color codes in the prompt are marked non-printing when a line editor reads it
+- 2026-12-07 · +S-menus-015..018 +N-menus-002 a multi-line content editor: one "›" per article, arrow keys edit the whole article, /next for the next, /done to end (user: 評估提供內容時，應後一篇一個 ">" … 方向鍵上下左右可以編輯全文 … /next 換下篇文章 ; /done 結束) · decision: none -- the same stdlib, zero-dependency terminal code as the menus (2026-10-22 revision); prompt_toolkit lost for the dependency it adds
