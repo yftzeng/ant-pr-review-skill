@@ -76,8 +76,8 @@
   "fc.no_report": "No report yet; finish the run first (ant-pr-review resume {run}).",
   "decide.rule": "Ruling on this red line:",
   "decide.choose": "Adopt which version?",
-  "decide.plan.A": "A: smallest safe edit",
-  "decide.plan.B": "B: lawful alternative",
+  "decide.plan.A": "A: smallest safe edit (09-plans/A.md)",
+  "decide.plan.B": "B: lawful alternative (09-plans/B.md)",
   "decide.plan.manual": "My own version",
   "decide.manual_path": "Path to your edited file (Enter = start from A.md as final.md):",
   "decide.style_proposal": "These corrections keep recurring for brand {brand}; add them to its Style Guide?",
@@ -930,5 +930,7 @@
   "threats.letters.preserve": "Preserve it with when and how it arrived",
   "threats.letters.counsel": "Give it to counsel",
   "plans.t.needs_approval": "needs approval, with its disclosure",
-  "ui.editor_keys": "↑↓←→ edit · Enter new line · /next next item · /done finish"
+  "ui.editor_keys": "↑↓←→ edit · Enter new line · /next next item · /done finish",
+  "ui.version.end": "end of {name}",
+  "ui.version.pager_hint": "(q goes back to the choice)"
 }

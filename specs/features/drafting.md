@@ -207,6 +207,12 @@ Feature: drafting
           ("我們已委任律師", "we have retained counsel") is not reported, and W19 never blocks the export
     And   the writer is asked to label each paragraph's audience; the share is shown, never judged (which audience matters
           most is the user's call)
+  @S-drafting-032
+  Scenario: before picking the version for a full review, every eligible version is shown in full
+    Given two eligible versions v1 and v2 in an interactive run
+    When  the user is asked which version goes to a full review
+    Then  the full text of each, as written to 08-drafts/<id>.md, is on screen first, each fenced by its rules (S-menus-019), and each option names its file
+    And   a non-interactive run prints neither text
 ```
 
 ## Must NOT
@@ -229,3 +235,4 @@ Feature: drafting
 - 2026-11-10 · +S-drafting-029 · decision: none -- from the user's own notes on apology statements (2026-11-10): the order of moves, an explicit correction of earlier statements, and the trap phrases
 - 2026-11-10 · +S-drafting-030 · decision: none -- from the user's own notes on apology statements: one statement, many readers, and how much of it each gets
 - 2026-11-10 · +S-drafting-031 · decision: none -- user: 按你建議 (phase 1 of the legal gap review): citing legal advice in public can waive privilege; advisory like W1-W18
+- 2026-12-07 · +S-drafting-032 (user: 評估 ant-peer 出現如下選項時，應該要先把兩個版本的全文都列出，版本間要有明顯區隔，否則使用者不會知道這兩版本長什麼樣，無法選，同時看 ant-pr 是否也有類似問題; 同樣問題在 ant-pr 的 draft.pick) · decision: none -- the pick named only id, approach, verdict and rate

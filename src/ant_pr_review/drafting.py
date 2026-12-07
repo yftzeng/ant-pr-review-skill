@@ -20,7 +20,7 @@ from .jsonio import read_json, sha256_bytes, write_json, write_text_atomic
 from .plans import _guarded, _redact_all, _scan_all, pick_writer_checker
 from .reaudit import audit_text
 from .schemas import DRAFT, DRAFT_REASON, DRAFT_REVIEW
-from .ui import ask_text, radio
+from .ui import ask_text, radio, show_versions
 from .workspace import Run
 
 DIR = "08-drafts"
@@ -554,9 +554,12 @@ def run_draft(run: Run, backend: Backend, models: list[str], lang: str,
     chosen = best["id"]
     eligible = [v for v in versions if not v["disqualified"]]
     if interactive and len(eligible) > 1:
+        show_versions(io, t, [(f"{v['id']} {v['approach']}", version_text(v))
+                              for v in eligible])   # S-drafting-032
         chosen = radio(io, t, t("draft.pick"),
                        [(v["id"], f"{v['id']} {v['approach']} ({t('verdict.' + v['verdict'])}, "
-                         f"{_pct(v)})" + (f" · ⚠ {t('draft.bounds_short')}" if v["bounds"] else "")
+                         f"{_pct(v)}, {DIR}/{v['id']}.md)"
+                         + (f" · ⚠ {t('draft.bounds_short')}" if v["bounds"] else "")
                         + (f" · {t('draft.recommended')}"
                                           if v["id"] == best["id"] else ""))
                         for v in eligible], default=best["id"])

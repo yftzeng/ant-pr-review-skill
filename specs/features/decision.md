@@ -48,6 +48,12 @@ Feature: decision
     Given a run whose verdict is no_go
     When  the user accepts the default choice
     Then  the choice is "hold", 10-decision.json records it and no final.md is written
+  @S-decision-008
+  Scenario: the plan choice shows every plan in full, with its path, before asking
+    Given plans A and B exist
+    When  the user is asked which version to adopt
+    Then  the full texts of 09-plans/A.md and 09-plans/B.md are on screen first, each fenced by its rules (S-menus-019), and each option names its file
+    And   decide with --choice, or non-interactive, prints neither text
 ```
 
 ## Must NOT
@@ -55,3 +61,4 @@ Feature: decision
 
 ## Revisions
 - 2026-10-22 · forked from ant-peer-review @3ddd7f5 and rewritten for PR risk review; ids restart in this repo · decision: D-PR-1
+- 2026-12-07 · +S-decision-008 (user: 評估 ant-peer 出現如下選項時，應該要先把兩個版本的全文都列出，版本間要有明顯區隔，否則使用者不會知道這兩版本長什麼樣，無法選，同時看 ant-pr 是否也有類似問題; 同樣問題在 ant-pr 的 decide 選單) · decision: none -- the menu named only "A：最小安全修改" and "B：合法替代方案", not even a path

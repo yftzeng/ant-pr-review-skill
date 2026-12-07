@@ -93,3 +93,27 @@ def test_hold_is_default_for_no_go_and_writes_no_final(tmp_path):
     dec = decide(run, store, io)
     assert dec["choice"] == "hold" and not run.path("final.md").exists()
     assert read_json(run.path("10-decision.json"))["choice"] == "hold"
+
+
+# @S-decision-008
+def test_plan_choice_shows_each_plan_in_full_with_its_path_first(tmp_path):
+    run, store = setup(tmp_path)
+    write_text_atomic(run.path("09-plans/A.md"), "A text\nA second line\n")
+    write_text_atomic(run.path("09-plans/B.md"), "B text\nB second line\n")
+    io = ScriptedIO(["2"])
+    decide(run, store, io)
+    out = io.text
+    ask = out.index("Adopt which version")
+    for s in ("A text", "A second line", "B text", "B second line"):
+        assert out.index(s) < ask, out
+    assert sum("═" in ln for ln in out[:ask].splitlines()) == 4, out
+    menu = out[ask:]
+    assert "09-plans/A.md" in menu and "09-plans/B.md" in menu, menu
+
+
+# @S-decision-008
+def test_plan_given_by_argument_prints_no_plan_text(tmp_path):
+    run, store = setup(tmp_path)
+    io = ScriptedIO([])
+    decide(run, store, io, choice="A")
+    assert "A text" not in io.text and "B text" not in io.text and "═" not in io.text

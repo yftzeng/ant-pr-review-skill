@@ -76,8 +76,8 @@
   "fc.no_report": "尚无报告，请先完成任务 (ant-pr-review resume {run})。",
   "decide.rule": "这条红线的裁决：",
   "decide.choose": "采用哪个版本？",
-  "decide.plan.A": "A：最小安全修改",
-  "decide.plan.B": "B：合法替代方案",
+  "decide.plan.A": "A：最小安全修改 (09-plans/A.md)",
+  "decide.plan.B": "B：合法替代方案 (09-plans/B.md)",
   "decide.plan.manual": "我自己的版本",
   "decide.manual_path": "你的定稿文件路径 (Enter = 以 A.md 作为 final.md 起点)：",
   "decide.style_proposal": "以下修正在品牌 {brand} 反复出现，要加入其 Style Guide 吗？",
@@ -930,5 +930,7 @@
   "threats.letters.preserve": "保全原件，记下收到的时间与方式",
   "threats.letters.counsel": "交给法务",
   "plans.t.needs_approval": "需核准，并附披露",
-  "ui.editor_keys": "↑↓←→ 编辑 · Enter 换行 · /next 下一条 · /done 结束"
+  "ui.editor_keys": "↑↓←→ 编辑 · Enter 换行 · /next 下一条 · /done 结束",
+  "ui.version.end": "{name} 结束",
+  "ui.version.pager_hint": "(按 q 回到菜单)"
 }

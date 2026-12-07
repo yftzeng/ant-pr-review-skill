@@ -726,3 +726,20 @@ def test_regional_usage_of_chinese():
     assert [h["hit"] for h in drafting.w_checks(cn, "promote", lang="zh-CN") if h["id"] == "W12"] == ["軟體"]
     assert all(h["id"] != "W12" for h in drafting.w_checks(v, "promote", lang="en"))
     assert all(h["id"] != "W12" for h in drafting.w_checks(v, "promote"))
+
+
+# @S-drafting-032
+def test_every_eligible_version_is_shown_in_full_before_the_pick(tmp_path):
+    run = drafting_run(tmp_path)
+    out, io = draft(run, backend(), interactive=True, answers=[""])
+    text = io.text
+    ask = text.index("Which version goes to the full review")
+    eligible = [v for v in out["versions"] if not v["disqualified"]]
+    assert len(eligible) > 1
+    for v in eligible:
+        body = run.path(f"08-drafts/{v['id']}.md").read_text(encoding="utf-8").strip()
+        assert text.index(body) < ask, text
+        assert f"08-drafts/{v['id']}.md" in text[ask:], text[ask:]
+    assert sum("═" in ln for ln in text[:ask].splitlines()) == 2 * len(eligible)
+    _, quiet = draft(drafting_run(tmp_path / "b"), backend())
+    assert "═" not in quiet.text
