@@ -13,6 +13,7 @@ from .backends.base import Backend
 from .catalog import ACTIVATION, GRADES, OWNERS, SIGNALS
 from .i18n import T
 from .jsonio import read_json, write_json, write_text_atomic
+from .tidy import tidy
 from .review import article_view
 from .schemas import AUDIENCES, CRISIS_FACTS, HOLDING_FIELDS, CHANNEL_FIELDS
 from .timeline import rel as timeline_rel
@@ -311,13 +312,13 @@ def run_crisis(run: Run, backend: Backend, models: list[str], lang: str, *, say=
     version = f"v{read_json(run.path(f'{DIR}/crisis-summary.json'), default={}).get('n', 0) + 1}"
     tl_md = timeline.render(t, tl)
     write_json(run.path(f"{DIR}/T.json"), tl)
-    write_text_atomic(run.path(f"{DIR}/T.md"), tl_md)
+    write_text_atomic(run.path(f"{DIR}/T.md"), tidy(tl_md))  # S-review-matrix-037
     when = datetime.now().strftime("%Y-%m-%d %H:%M")
     md = render(t, facts, kit=kit, timeline=tl,
                 threats=read_json(run.path(f"{DIR}/TH.json"), default={}).get("tactics", []),
                 opponent=run.path(f"{DIR}/O.md").read_text(encoding="utf-8"),
                 intake=intake, version=version, when=when)
-    write_text_atomic(run.path("crisis.md"), md)
+    write_text_atomic(run.path("crisis.md"), tidy(md))
     res = export.export_md(run.path("crisis.md"), lang, version=version, when=when)
     out = {"status": "done", "writer": writer, "warnings": warnings, "n": int(version[1:]),
            "notes": export.notes(t, res)}

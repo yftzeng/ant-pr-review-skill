@@ -224,6 +224,24 @@ Feature: review matrix
     And   "family" (the families of the people affected or of the person at the centre) is a party type in the commerce group,
           described by role only
     And   a stored answer without "believes" (an earlier run) shows ∅, never an error
+  @S-review-matrix-037
+  Scenario: an evaluation report is written without full-width parentheses or dashes
+    Given report text "警示（不否決）", "| 嚴重事實錯誤（幻覺） |", "分享（Share）— 別人的文章", "2020–2025 年", "| — |", "▋重點", "（ 說明 ）、（甲）（乙）"
+          and protected text "「原文（括號）——引述」", "`a（b）`", a fenced code block and "https://x.example/a（b）"
+    When  the report, crisis, timeline, threat or opponent markdown is written
+    Then  the text reads "警示 (不否決)", "| 嚴重事實錯誤 (幻覺) |", "分享 (Share)，別人的文章", "2020-2025 年", "| - |", "重點", "(說明)、(甲)(乙)":
+          one half-width space outside a parenthesis, none inside it, none next to a line edge, a full-width mark, an opening or closing bracket or Markdown emphasis
+    And   a dash between digits becomes "-", a dash that is a whole cell or line becomes "-", a dash at a line's start or end goes, any other becomes "，" next to Chinese and ", " otherwise
+    And   the protected text is unchanged, and so are the user's article, its revisions (A, B), drafts, the kit and the final statement
+  @S-review-matrix-038
+  Scenario: interface and report labels carry no full-width parentheses or dashes
+    When  every string of the en, zh-TW and zh-CN locales is read
+    Then  none holds "（", "）", "—", "–" or "―", and the tidied form of each string is the string itself
+  @S-review-matrix-039
+  Scenario: every free-text field is asked for in plain words, with half-width parentheses
+    When  the system prompt of any review, debate, merge, plan, timeline, fact-check, profile or context call is built
+    Then  it asks for no stock phrases or filler openers, no dashes, no contrast against a claim nobody made, no triad unless there are three real items, no rhetorical questions,
+          and parentheses written half-width with one space outside them in Chinese; text quoted or rewritten from the article keeps the article's punctuation
 ```
 
 ## Must NOT
@@ -246,3 +264,4 @@ Feature: review matrix
 - 2026-11-10 · +S-review-matrix-034 · decision: none -- from the user's own notes on apology statements: an audited statement gets the trap-phrase checks a draft gets
 - 2026-11-10 · +S-review-matrix-035 · decision: none -- from the user's own notes on apology statements; computed from item verdicts per D-PR-11
 - 2026-11-10 · +S-review-matrix-036 · decision: D-0003 -- from the user's own notes on apology statements: one statement, many readers, each with what it must believe after reading; no goal for parties we must only assess (D-PR-17)
+- 2026-12-07 · +S-review-matrix-037..039 reports, labels and prompts lose the AI tells a rule can fix: full-width parentheses become half-width with one space outside, dashes go (user: 評估 ant-pr , ant-per 輸出應該要去 AI 味，包括 （ ）這大寫的，然後多留 1 space; chose rule fix-up plus prompt rules, one space outside only, other full-width marks kept) · decision: none -- the fix-up and the edit rules of ant-peer-review's writing gate (S-writing-gate-015, EDIT_RULES); its judge and rewrite were declined for reports: 2-4 more model calls a run

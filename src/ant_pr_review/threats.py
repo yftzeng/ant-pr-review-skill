@@ -11,6 +11,7 @@ import re
 from . import ethics, prompts
 from .i18n import T
 from .jsonio import write_json, write_text_atomic
+from .tidy import tidy
 from .schemas import THREAT_FIELDS, THREAT_KINDS, THREATS
 
 DIR = "09-plans"
@@ -140,6 +141,6 @@ def plan_threats(run, backend, writer, lang, risks, article, intake) -> tuple[di
     kept, warn = shape(data)
     t = T(lang)
     write_json(run.path(f"{DIR}/TH.json"), {"tactics": kept})
-    write_text_atomic(run.path(f"{DIR}/TH.md"),
-                      "\n".join([f"# {t('threats.title')}", ""] + render(t, kept)) + "\n")
+    write_text_atomic(run.path(f"{DIR}/TH.md"),  # S-review-matrix-037
+                      tidy("\n".join([f"# {t('threats.title')}", ""] + render(t, kept)) + "\n"))
     return rep, warn

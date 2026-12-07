@@ -12,6 +12,7 @@ from .backends.base import Backend, BackendError
 from .factcheck import read_ledger
 from .i18n import T
 from .jsonio import read_json, write_json, write_text_atomic
+from .tidy import tidy
 from .revision import apply_changes, diff_text, paragraphs, render_text
 from .review import article_view, load_records
 from .roster import vendor
@@ -402,7 +403,7 @@ def plan_o(run, backend, writer, lang, risks, article, intake):
     rep["redacted"] = bool(rep["final"])
     claims, warn = opponent_shape(data)
     write_json(run.path(f"{DIR}/O.json"), {"claims": claims})
-    write_text_atomic(run.path(f"{DIR}/O.md"), render_opponent(T(lang), claims))
+    write_text_atomic(run.path(f"{DIR}/O.md"), tidy(render_opponent(T(lang), claims)))
     return rep, warn
 
 
@@ -454,7 +455,7 @@ def run_plans(run: Run, backend: Backend, models: list[str], lang: str, *, say=p
                                          _guarded, unverified, grade=grade)
     out["ethics"]["T"] = rep
     write_json(run.path(f"{DIR}/T.json"), tl)
-    write_text_atomic(run.path(f"{DIR}/T.md"), timeline.render(T(lang), tl))
+    write_text_atomic(run.path(f"{DIR}/T.md"), tidy(timeline.render(T(lang), tl)))
     rr = {"checker": checker}
     stages = []
     texts = {"A": a_text if "A" in out["plans"] else None, "B": b_text, "C": c_text}

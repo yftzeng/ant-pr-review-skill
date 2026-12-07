@@ -52,6 +52,12 @@ Rules that always apply:
 - You are not giving legal advice; say when a question needs a lawyer.
 - Write every free-text field in {lang_name}. Keep the strength of each judgment the same as you
   would in English.
+- Write plainly, as a careful person would (S-review-matrix-039): no stock phrase or filler opener
+  ("值得一提的是", "總而言之", "在這個快速變遷的時代", "It's worth noting that", "delve"), no dashes
+  (—) to join clauses, no contrast that knocks down a claim nobody made ("不是 X，而是 Y"), no
+  triad unless there are three real items, no rhetorical questions, no emoji. In Chinese, write
+  half-width parentheses with one space outside them, as in "警示 (不否決)"; other marks stay
+  full-width. Text quoted or rewritten from the article keeps the article's punctuation.
 """
 
 ETHICS_RULES = """\

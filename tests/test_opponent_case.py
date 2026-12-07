@@ -39,7 +39,7 @@ def test_plans_anticipate_the_other_side(tmp_path):
     assert f"## {t('plans.o')}" in sec and t("plans.o.note") in sec
     for lang in ("zh-TW", "zh-CN"):
         assert T(lang)("plans.o") != t("plans.o")
-    assert T("zh-TW")("plans.o") == "對方論述預判（模擬）"
+    assert T("zh-TW")("plans.o") == "對方論述預判 (模擬)"  # S-review-matrix-038
 
 
 # @S-plans-041

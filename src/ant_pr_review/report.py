@@ -11,6 +11,7 @@ from .i18n import T
 from .catalog import item_index
 from .intake import CARD_FIELDS, card_line
 from .jsonio import read_json, write_json, write_text_atomic
+from .tidy import tidy
 from .workspace import Run
 
 FIVE = ("anchor", "scenario", "standard", "why_it_matters", "mitigation")
@@ -941,13 +942,13 @@ def write_report(run: Run, syn: dict, *, lang: str, changelog: list[str] | None 
     md = render(run, syn, lang=lang, version=version, changelog=changelog or [])
     scan = read_json(run.path("01-sources/injection-scan.json"), default={"flags": []})
     problems = lint_report(syn, md, [f["excerpt"] for f in scan.get("flags", [])])
-    write_text_atomic(run.path(f"08-report.v{version}.md"), md)
+    write_text_atomic(run.path(f"08-report.v{version}.md"), tidy(md))  # S-review-matrix-037
     files = [f"08-report.v{version}.md"]
     if len(js) > 1:
         for j in js:
             write_text_atomic(run.path(f"08-report.v{version}.{j}.md"),
-                              render(run, syn, lang=lang, version=version,
-                                     changelog=changelog or [], scope=j))
+                              tidy(render(run, syn, lang=lang, version=version,
+                                          changelog=changelog or [], scope=j)))
             files.append(f"08-report.v{version}.{j}.md")
     ledger = read_ledger(run)
     meta = {"version": version, "files": files, "ledger_snapshot": snapshot(ledger),
